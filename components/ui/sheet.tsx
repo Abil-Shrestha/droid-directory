@@ -41,6 +41,7 @@ export function SheetContent({
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [state, setState] = React.useState<"closed" | "opening" | "open" | "closing">("closed")
   const [dragOffset, setDragOffset] = React.useState(0)
+  const [isDark, setIsDark] = React.useState(false)
   const scrollPositionRef = React.useRef(0)
   const scrollLockedRef = React.useRef(false)
   const dragState = React.useRef({
@@ -48,6 +49,10 @@ export function SheetContent({
     startY: 0,
     active: false,
   })
+
+  React.useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'))
+  }, [])
 
   if (!context) {
     throw new Error("SheetContent must be used within a Sheet")
@@ -225,6 +230,9 @@ export function SheetContent({
     >
       <div 
         className={styles.sheetBackground}
+        style={{
+          backgroundColor: isDark ? '#18181b' : 'white',
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
@@ -237,8 +245,11 @@ export function SheetContent({
                 styles.handleWrapper,
                 isScrolled && styles.handleScrolled
               )}
+              style={{
+                backgroundColor: isDark ? '#18181b' : 'white',
+              }}
             >
-              <div className={styles.handleBar} />
+              <div className={styles.handleBar} style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }} />
             </div>
           )}
           <button
