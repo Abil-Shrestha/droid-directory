@@ -1,0 +1,66 @@
+"use client"
+import React from 'react'
+import { motion } from 'framer-motion'
+
+interface GridCircleProps {
+  position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+  size?: number
+  lineOpacity?: number
+}
+
+const GridCircle = ({ position, size = 73, offset = 0, lineOpacity = 0.45 }) => {
+  const positionStyles: React.CSSProperties = {
+    '--size': `${size}px`,
+    '--offset': `${offset}px`,
+    width: 'var(--size)',
+    height: 'var(--size)',
+    position: 'absolute',
+    zIndex: 2,
+  }
+
+  if (position === 'top-left') {
+    positionStyles.top = 'calc(var(--size) / 2 * -1)'
+    positionStyles.left = 'calc(var(--size) / 2 * -1 + var(--offset))'
+  } else if (position === 'bottom-right') {
+    positionStyles.bottom = 'calc(var(--size) / 2 * -1)'
+    positionStyles.right = 'calc(var(--size) / 2 * -1 + var(--offset))'
+    positionStyles.transform = 'rotate(180deg)'
+  }
+
+  const containerVariants = {
+    hidden: { opacity: 0, filter: 'blur(10px)' },
+    visible: {
+      opacity: 1,
+      filter: 'blur(0px)',
+      transition: { duration: 0.3, ease: 'easeOut' }
+    }
+  }
+
+
+  return (
+    <motion.svg
+      aria-hidden="true"
+      fill="none"
+      style={positionStyles}
+      viewBox="0 0 75 75"
+      width={size}
+      height={size}
+      data-side={position}
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="hidden lg:block"
+    >
+      <motion.path
+        d="M74 37.5C74 30.281 71.8593 23.2241 67.8486 17.2217C63.838 11.2193 58.1375 6.541 51.4679 3.7784C44.7984 1.0158 37.4595 0.292977 30.3792 1.70134C23.2989 3.1097 16.7952 6.58599 11.6906 11.6906C6.58599 16.7952 3.1097 23.2989 1.70134 30.3792C0.292977 37.4595 1.0158 44.7984 3.7784 51.4679C6.541 58.1375 11.2193 63.838 17.2217 67.8486C23.2241 71.8593 30.281 74 37.5 74"
+        stroke="#9C9C9C"
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+        opacity={lineOpacity}
+      />
+    </motion.svg>
+  )
+}
+
+export default GridCircle
+

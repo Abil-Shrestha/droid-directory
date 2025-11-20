@@ -38,6 +38,7 @@ export function SheetContent({
 }: SheetContentProps) {
   const context = React.useContext(SheetContext)
   const dialogRef = React.useRef<HTMLDialogElement>(null)
+  const backgroundRef = React.useRef<HTMLDivElement>(null)
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [state, setState] = React.useState<"closed" | "opening" | "open" | "closing">("closed")
   const [dragOffset, setDragOffset] = React.useState(0)
@@ -105,7 +106,8 @@ export function SheetContent({
 
   React.useEffect(() => {
     const dialog = dialogRef.current
-    if (!dialog) return
+    const background = backgroundRef.current
+    if (!dialog || !background) return
 
     let timeoutId: NodeJS.Timeout
 
@@ -117,7 +119,7 @@ export function SheetContent({
     }
 
     const handleTransitionEnd = (event: TransitionEvent) => {
-      if (event.target !== dialog || event.propertyName !== "transform") return
+      if (event.target !== background || event.propertyName !== "transform") return
 
       if (state === "closing") {
         finishClosing()
@@ -129,9 +131,9 @@ export function SheetContent({
       timeoutId = setTimeout(finishClosing, 600)
     }
 
-    dialog.addEventListener("transitionend", handleTransitionEnd)
+    background.addEventListener("transitionend", handleTransitionEnd)
     return () => {
-      dialog.removeEventListener("transitionend", handleTransitionEnd)
+      background.removeEventListener("transitionend", handleTransitionEnd)
       clearTimeout(timeoutId)
     }
   }, [state, unlockScroll])
@@ -141,15 +143,15 @@ export function SheetContent({
   }, [unlockScroll])
 
   React.useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
+    const background = backgroundRef.current
+    if (!background) return
 
     const handleScroll = () => {
-      setIsScrolled(dialog.scrollTop > 10)
+      setIsScrolled(background.scrollTop > 10)
     }
 
-    dialog.addEventListener('scroll', handleScroll, { passive: true })
-    return () => dialog.removeEventListener('scroll', handleScroll)
+    background.addEventListener('scroll', handleScroll, { passive: true })
+    return () => background.removeEventListener('scroll', handleScroll)
   }, [])
 
   React.useEffect(() => {
@@ -180,11 +182,11 @@ export function SheetContent({
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse") return
-    const dialog = dialogRef.current
-    if (!dialog) return
+    const background = backgroundRef.current
+    if (!background) return
     const target = event.target as HTMLElement
     const isHandle = Boolean(target.closest(".sheet__handle-wrapper"))
-    if (!isHandle && dialog.scrollTop > 0) {
+    if (!isHandle && background.scrollTop > 0) {
       return
     }
     dragState.current = {
@@ -229,9 +231,11 @@ export function SheetContent({
       } as React.CSSProperties & { '--drag-offset': string }}
     >
       <div 
+        ref={backgroundRef}
         className={styles.sheetBackground}
         style={{
           backgroundColor: isDark ? '#18181b' : 'white',
+          transition: dragOffset > 0 ? 'none' : undefined,
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
