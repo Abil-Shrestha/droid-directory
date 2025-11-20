@@ -1,0 +1,225 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100%;
+  outline: none;
+  background-color: transparent;
+  border: none;
+  overflow: hidden;
+  
+  transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
+  transform: translateY(100%);
+}
+
+.sheet[data-state="open"] {
+  transform: translateY(0);
+}
+
+.sheet[data-state="closing"] {
+  transform: translateY(100%);
+}
+
+.sheet[data-state="open"]::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+  animation: fadeInBackdrop 300ms ease-out forwards;
+}
+
+.sheet::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  animation: fadeOutBackdrop 300ms ease-out forwards;
+}
+
+.sheet[data-state="open"]::backdrop,
+.sheet[data-state="opening"]::backdrop {
+  animation: fadeInBackdrop 300ms ease-out forwards;
+}
+
+.sheet[data-state="closing"]::backdrop {
+  animation: fadeOutBackdrop 300ms ease-out forwards;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.65);
+  }
+}
+
+@keyframes fadeOutBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0.65);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+.sheetBackground {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background-color: white;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+  
+  transition: transform 200ms ease-out;
+  transform: translateY(var(--drag-offset, 0));
+}
+
+.sheetBackground::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sheetBackground::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sheetBackground::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.sheetBackground::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  .sheetBackground {
+    background-color: #18181b;
+  }
+}
+
+.sheetInner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.handleWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: calc(100% + 2rem);
+  margin-left: -1rem;
+  margin-bottom: -2rem;
+  padding: 0 0.75rem;
+  background-color: white;
+  flex-shrink: 0;
+}
+
+.handleWrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-color: white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+  pointer-events: none;
+}
+
+.handleWrapper.handleScrolled::after {
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .handleWrapper,
+  .handleWrapper::after {
+    background-color: #18181b;
+  }
+  
+  .handleWrapper::after {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (pointer: coarse) {
+  .handleWrapper {
+    display: flex;
+  }
+}
+
+@media (pointer: fine) {
+  .handleWrapper {
+    display: none;
+  }
+}
+
+.handleBar {
+  height: 5px;
+  width: 42px;
+  border-radius: 2.5px;
+  background-color: rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .handleBar {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.closeButton {
+  position: sticky;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  float: right;
+  margin-bottom: -3.25rem;
+  margin-top: 0;
+  padding: 4px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 150ms ease-out;
+  color: currentColor;
+}
+
+.closeButton:hover {
+  opacity: 1;
+}
+
+.closeButton:focus {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .closeButton {
+    display: none;
+  }
+}
+
+@media (pointer: fine) {
+  .closeButton {
+    display: block;
+  }
+}
