@@ -103,16 +103,16 @@
   background-color: rgba(0, 0, 0, 0.3);
 }
 
-.dark .sheetBackground {
-  background-color: hsl(var(--card));
+[data-dark="true"] .sheetBackground {
+  background-color: #18181b;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
 }
 
-.dark .sheetBackground::-webkit-scrollbar-thumb {
+[data-dark="true"] .sheetBackground::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-.dark .sheetBackground::-webkit-scrollbar-thumb:hover {
+[data-dark="true"] .sheetBackground::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -157,12 +157,12 @@
   opacity: 1;
 }
 
-.dark .handleWrapper,
-.dark .handleWrapper::after {
-  background-color: hsl(var(--card));
+[data-dark="true"] .handleWrapper,
+[data-dark="true"] .handleWrapper::after {
+  background-color: #18181b;
 }
 
-.dark .handleWrapper::after {
+[data-dark="true"] .handleWrapper::after {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -188,7 +188,7 @@
   flex-shrink: 0;
 }
 
-.dark .handleBar {
+[data-dark="true"] .handleBar {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
