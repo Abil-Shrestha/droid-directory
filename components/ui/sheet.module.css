@@ -4,13 +4,13 @@
   z-index: 50;
   margin: 0;
   padding: 0;
-  width: 100vw;
-  height: 100dvh;
-  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   outline: none;
   background-color: transparent;
   border: none;
-  overflow: hidden;
+  overflow: visible;
   
   transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
   transform: translateY(100%);
@@ -64,9 +64,12 @@
 .sheetBackground {
   display: flex;
   flex-direction: column;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
   width: 100%;
-  height: 100%;
-  min-height: 100%;
+  max-height: 100vh;
   border-radius: 1.5rem 1.5rem 0 0;
   background-color: white;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
@@ -108,8 +111,10 @@
 .sheetInner {
   display: flex;
   flex-direction: column;
+  position: relative;
   width: 100%;
-  flex-grow: 1;
+  flex: 1;
+  min-height: 0;
 }
 
 .handleWrapper {
@@ -119,11 +124,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  width: calc(100% + 2rem);
-  margin-left: -1rem;
-  margin-bottom: -2rem;
-  padding: 0 0.75rem;
+  height: 32px;
+  width: 100%;
+  padding: 8px 0;
   background-color: white;
   flex-shrink: 0;
 }
@@ -186,13 +189,10 @@
 }
 
 .closeButton {
-  position: sticky;
+  position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 20;
-  float: right;
-  margin-bottom: -3.25rem;
-  margin-top: 0;
+  z-index: 30;
   padding: 4px;
   border-radius: 4px;
   background: transparent;
