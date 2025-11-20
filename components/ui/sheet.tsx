@@ -41,7 +41,6 @@ export function SheetContent({
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [state, setState] = React.useState<"closed" | "opening" | "open" | "closing">("closed")
   const [dragOffset, setDragOffset] = React.useState(0)
-  const [isDarkMode, setIsDarkMode] = React.useState(false)
   const scrollPositionRef = React.useRef(0)
   const scrollLockedRef = React.useRef(false)
   const dragState = React.useRef({
@@ -137,19 +136,6 @@ export function SheetContent({
   }, [unlockScroll])
 
   React.useEffect(() => {
-    const checkDarkMode = () => {
-      const isDark = document.documentElement.classList.contains('dark')
-      setIsDarkMode(isDark)
-    }
-    
-    checkDarkMode()
-    const observer = new MutationObserver(checkDarkMode)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    
-    return () => observer.disconnect()
-  }, [])
-
-  React.useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
 
@@ -233,7 +219,6 @@ export function SheetContent({
       ref={dialogRef}
       className={styles.sheet}
       data-state={state}
-      data-dark={isDarkMode}
       style={{
         '--drag-offset': `${dragOffset}px`,
       } as React.CSSProperties & { '--drag-offset': string }}
