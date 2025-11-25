@@ -1048,7 +1048,6 @@ body {
   background: var(--droid-color-bg-secondary);
   text-decoration: none;
   transition: background 0.15s ease;
-  cursor: pointer;
   aspect-ratio: 0.8;
   height: auto;
   color: inherit;
@@ -1067,6 +1066,18 @@ body {
 
 .droid-card-anchor:hover {
   background: rgba(255, 255, 255, 0.08);
+}
+
+.droid-card-locked {
+  opacity: 0.6;
+}
+
+.droid-card-anchor.droid-card-locked {
+  cursor: default;
+}
+
+.droid-card-locked:hover {
+  background: var(--droid-color-bg-secondary);
 }
 
 /* Card header */
@@ -1196,7 +1207,6 @@ body {
 .sheet--dragging .sheet__background {
   transition: none !important;
 }
-
 
 .handle-wrapper {
   align-items: center;
