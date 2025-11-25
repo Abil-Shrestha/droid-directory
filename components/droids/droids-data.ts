@@ -16,45 +16,45 @@ export const droids: Droid[] = [
     skillFolder: "design-engineer",
   },
   {
-    name: "Design Token Manager",
+    name: "Code Architect",
     description:
-      "Sync design tokens between Figma and your codebase with automatic variable generation",
-    category: "Design",
+      "Scaffold entire projects with best practices, folder structures, and boilerplate that actually makes sense",
+    category: "Skill",
   },
   {
-    name: "Color Palette Generator",
+    name: "Debug Detective",
     description:
-      "Create accessible color systems with contrast checking and semantic naming conventions",
-    category: "Design",
+      "Hunt down bugs with systematic analysis, stack trace parsing, and root cause identification",
+    category: "Skill",
   },
   {
-    name: "Typography Scaler",
+    name: "API Whisperer",
     description:
-      "Generate responsive type scales with fluid sizing and optimal line heights for readability",
-    category: "Design",
+      "Design and integrate RESTful and GraphQL APIs with proper error handling and type safety",
+    category: "Skill",
   },
   {
-    name: "Icon System Optimizer",
+    name: "Test Pilot",
     description:
-      "Convert and optimize SVG icons into React components with consistent sizing and styling",
-    category: "Assets",
+      "Write comprehensive test suites with edge cases, mocks, and coverage that actually catches bugs",
+    category: "Skill",
   },
   {
-    name: "Spacing Calculator",
+    name: "Perf Optimizer",
     description:
-      "Generate harmonious spacing scales based on your base unit and golden ratio principles",
-    category: "Layout",
+      "Profile, analyze, and optimize code for speed, memory, and bundle size improvements",
+    category: "Skill",
   },
   {
-    name: "Theme Switcher",
+    name: "Doc Writer",
     description:
-      "Implement dark mode and theme variants with smooth transitions and preference persistence",
-    category: "Features",
+      "Generate clear documentation, READMEs, and inline comments that future you will thank you for",
+    category: "Skill",
   },
   {
-    name: "A11y Auditor",
+    name: "Refactor Pro",
     description:
-      "Scan components for accessibility issues and suggest WCAG-compliant improvements",
-    category: "Quality",
+      "Transform legacy code into clean, maintainable architecture without breaking anything",
+    category: "Skill",
   },
 ];
