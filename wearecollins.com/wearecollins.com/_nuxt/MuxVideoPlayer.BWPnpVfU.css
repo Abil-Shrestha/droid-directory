@@ -1,0 +1,90 @@
+.wrapper[data-v-ddb68426] {
+    border-radius: inherit;
+    height: 100%;
+    overflow: clip;
+    place-content: center;
+    position: relative;
+    vertical-align: bottom;
+    width: 100%
+}
+
+.wrapper.ready img[data-v-ddb68426] {
+    opacity: 0;
+    visibility: hidden
+}
+
+img[data-v-ddb68426] {
+    transition: .4s opacity var(--ease-in-out-sine), .4s visibility
+}
+
+.mux-player[data-v-ddb68426],
+img[data-v-ddb68426] {
+    border-radius: inherit;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    -o-object-fit: cover;
+    object-fit: cover;
+    overflow: clip;
+    position: absolute;
+    width: 100%;
+    --media-background-color: var(--color-background);
+    --media-accent-color: #fff
+}
+
+img[data-v-ddb68426] {
+    pointer-events: none
+}
+
+mux-player[data-v-ddb68426]:not([controls=true]) {
+    --controls: none
+}
+
+mux-player[data-v-ddb68426] {
+    --live-button: none;
+    --seek-backward-button: none;
+    --seek-forward-button: none;
+    --cast-button: none;
+    --playback-rate-button: none;
+    --pip-button: none;
+    --captions-button: none;
+    --rendition-menu-button: none;
+    --media-object-fit: cover;
+    --volume-range: none;
+    --fullscreen-button: none
+}
+
+mux-player[data-v-ddb68426]::part(bottom time range) {
+    --media-time-range-buffered-color: hsla(0, 0%, 100%, .2);
+    bottom: 1.45rem;
+    left: 3rem;
+    position: absolute;
+    width: calc(100% - 4rem)
+}
+
+@media (width >=494px) {
+    mux-player[data-v-ddb68426]::part(bottom time range) {
+        bottom: 2.45rem;
+        left: 6rem;
+        width: calc(100% - 13rem)
+    }
+}
+
+mux-player[data-v-ddb68426]::part(control-bar bottom) {
+    padding: 1rem;
+    pointer-events: none;
+    --media-control-hover-background: hsla(0, 0%, 100%, .2)
+}
+
+@media (width >=494px) {
+    mux-player[data-v-ddb68426]::part(control-bar bottom) {
+        padding: 2rem
+    }
+}
+
+mux-player[data-v-ddb68426]::part(bottom time display) {
+    position: absolute;
+    right: 2rem
+}

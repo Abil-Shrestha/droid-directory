@@ -11,7 +11,7 @@ export const droids: Droid[] = [
   {
     name: "Design Engineer",
     description:
-      "A cursor skill for building beautiful, consistent UIs with shadcn/ui conventions and monotone aesthetics",
+      "A Factory AI Droid skill for building beautiful, consistent product UIs (not landing pages) with shadcn/ui conventions and monotone aesthetics",
     category: "Skill",
     skillFolder: "design-engineer",
   },

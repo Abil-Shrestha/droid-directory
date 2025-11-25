@@ -1,0 +1,157 @@
+.story[data-v-e1538032] {
+    background: transparent
+}
+
+@media (width < 768px) {
+    .story[data-v-e1538032] {
+        padding-block: 0 !important
+    }
+}
+
+.story .story-card[data-v-e1538032] {
+    align-items: flex-start;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    position: relative;
+    width: 100%
+}
+
+@media (width < 768px) {
+    .story .story-card[data-v-e1538032] {
+        background-color: var(--color-background);
+        border: var(--grounding-border);
+        border-radius: calc(var(--border-radius) + .75rem);
+        box-shadow: 0 12px 31px #0000001f;
+        gap: 2.5rem;
+        padding: 2rem 1.5rem 1.5rem;
+        position: relative;
+        transition: .8s transform var(--ease-out-expo)
+    }
+}
+
+.story .button .arrow[data-v-e1538032] {
+    font-size: .9rem
+}
+
+@media (width < 768px) {
+    .story .button[data-v-e1538032] {
+        background: none;
+        border: none;
+        color: var(--color-foreground);
+        height: -moz-fit-content;
+        height: fit-content;
+        justify-content: space-between;
+        padding: 0;
+        position: static;
+        width: 100%;
+        @if true {
+            @media (any-pointer: coarse) {
+                &[data-v-e1538032]:active {
+                    transform:none
+                }
+            }
+        }
+    }
+    @media (any-pointer:fine) {
+        .story .button[data-v-e1538032]:hover {
+            transform: none
+        }
+    }
+    .story .button[data-v-e1538032]:focus-visible {
+        transform: none
+    }
+    .story .button[data-v-e1538032]:after {
+        border-radius: 1rem;
+        content: "";
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        position: absolute
+    }
+    .story .button[data-v-e1538032]:before {
+        display: none
+    }
+}
+
+.storysheet__content[data-v-e1538032] {
+    --padding: 1.5rem;
+    color: var(--color-mid);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin: 0 auto;
+    width: 100%;
+    --max-width: 490px;
+    padding-block: clamp(3.5rem, calc(1.58673rem + 8.16327vw), 6rem);
+    padding-inline: max(1.5rem, calc((100% - var(--max-width))/2))
+}
+
+.storysheet .nuxt-icon[data-v-e1538032] {
+    align-self: center;
+    font-size: 3rem;
+    margin-top: 4rem
+}
+
+.storysheet__body[data-v-e1538032]>* {
+    font: 400 var(--font-size-paragraph) /var(--line-height-paragraph) var(--font-family-secondary);
+    font-feature-settings: "kern" on, "liga" on;
+    letter-spacing: var(--letter-spacing-paragraph);
+    letter-spacing: -.01rem;
+    line-height: 1.4
+}
+
+.storysheet__body[data-v-e1538032]>*:first-child {
+    color: var(--color-foreground);
+    font: 400 var(--font-size-primary) /var(--line-height-primary) var(--font-family-primary);
+    font-feature-settings: "kern" on, "liga" on;
+    letter-spacing: var(--letter-spacing-primary);
+    margin-block: -.175em
+}
+
+.storysheet__body[data-v-e1538032]>*:not(:last-child) {
+    margin-bottom: 1.35em
+}
+
+.storysheet__body[data-v-e1538032] strong {
+    color: var(--color-foreground);
+    font-weight: inherit
+}
+
+.storysheet__credits[data-v-e1538032] {
+    -moz-column-count: 2;
+    column-count: 2;
+    font: 400 var(--font-size-eyebrow) /var(--line-height-eyebrow) var(--font-family-secondary);
+    font-feature-settings: "kern" on, "liga" on;
+    gap: 4rem var(--gutter-width);
+    letter-spacing: var(--letter-spacing-eyebrow);
+    line-height: 1.5;
+    list-style: none;
+    padding: 0
+}
+
+.storysheet__credits>div[data-v-e1538032] {
+    -moz-column-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 1lh
+}
+
+.storysheet__credits dt[data-v-e1538032] {
+    font-weight: 500;
+    margin-bottom: 1ch
+}
+
+.storysheet__credits dd[data-v-e1538032] {
+    color: var(--color-mid);
+    white-space: pre-wrap
+}
+
+.storysheet__credits dd span[data-v-e1538032] {
+    display: block
+}
+
+.label[data-v-e1538032] {
+    color: var(--color-foreground)
+}

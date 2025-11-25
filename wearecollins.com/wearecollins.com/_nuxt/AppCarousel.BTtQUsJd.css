@@ -1,0 +1,11 @@
+.carousel-root[data-v-32b8a118] {
+    scroll-snap-stop: always;
+    scroll-snap-type: x mandatory
+}
+
+.carousel-root[data-v-32b8a118]>* {
+    display: inline-block;
+    scroll-snap-align: center;
+    vertical-align: top;
+    white-space: normal
+}

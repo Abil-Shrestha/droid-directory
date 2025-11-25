@@ -1,0 +1,68 @@
+.button--close[data-v-96284b5e] {
+    align-items: center;
+    aspect-ratio: 1/1;
+    background-color: var(--color-close-button-background);
+    border-radius: 100%;
+    color: var(--color-close-button-foreground);
+    cursor: pointer;
+    display: flex;
+    font-size: 1.15rem;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    transition: .8s transform var(--ease-out-expo);
+    width: 3.125rem
+}
+
+@media (width >=768px) {
+    .button--close[data-v-96284b5e] {
+        width: 3.25rem
+    }
+}
+
+.button--close[data-v-96284b5e] {
+    @if true {
+        @media (any-pointer: coarse) {
+            &[data-v-96284b5e]:active {
+                transform:scale(.95)
+            }
+            &[data-v-96284b5e]:active:before {
+                opacity: .3
+            }
+        }
+    }
+}
+
+@media (any-pointer:fine) {
+    .button--close[data-v-96284b5e]:hover {
+        transform: scale(.95)
+    }
+    .button--close[data-v-96284b5e]:hover:before {
+        opacity: .3
+    }
+}
+
+.button--close[data-v-96284b5e]:focus-visible {
+    transform: scale(.95)
+}
+
+.button--close[data-v-96284b5e]:focus-visible:before {
+    opacity: .3
+}
+
+.button--close[data-v-96284b5e]:active {
+    transform: scale(.95)
+}
+
+.button--close[data-v-96284b5e]:before {
+    border-radius: inherit;
+    box-shadow: var(--shadow-sm);
+    content: "";
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    transition: .8s opacity var(--ease-out-expo)
+}
