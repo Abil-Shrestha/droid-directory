@@ -25,34 +25,44 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://abilshr.com"),
-  title: "Projects | Abil Shrestha",
+  metadataBase: new URL("https://droids.directory"),
+  title: "Droid's Directory | AI Skills for Factory AI & Claude Code",
   description:
-    "Project section of Abil Shrestha, design engineer based in New York.",
+    "A curated collection of AI skills and droids for Factory AI, Claude Code, and other coding agents. Copy-paste ready skills to supercharge your AI-assisted development.",
+  keywords: [
+    "Factory AI",
+    "Claude Code",
+    "AI skills",
+    "coding agents",
+    "droids",
+    "AI development",
+    "design system",
+    "shadcn",
+  ],
   openGraph: {
     type: "website",
-    url: "https://abilshr.com",
-    title: "Abil Shrestha | Portfolio Website",
+    url: "https://droids.directory",
+    title: "Droid's Directory | AI Skills for Factory AI & Claude Code",
     description:
-      "Personal website of Abil Shrestha, design engineer based in New York.",
-    siteName: "Abil Shrestha",
+      "A curated collection of AI skills and droids for Factory AI, Claude Code, and other coding agents. Copy-paste ready skills to supercharge your AI-assisted development.",
+    siteName: "Droid's Directory",
     images: {
-      url: "https://ogabilshr.s3.us-east-2.amazonaws.com/og_dark.png",
+      url: "/og-droids.png",
       width: 1200,
-      height: 628,
-      alt: "Abil Shrestha OG Image",
+      height: 630,
+      alt: "Droid's Directory - AI Skills for Coding Agents",
     },
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abil Shrestha | Portfolio Website",
+    title: "Droid's Directory | AI Skills for Factory AI & Claude Code",
     description:
-      "Personal website of Abil Shrestha, design engineer based in New York.",
+      "A curated collection of AI skills and droids for Factory AI, Claude Code, and other coding agents. Copy-paste ready skills to supercharge your AI-assisted development.",
     images: {
-      url: "https://ogabilshr.s3.us-east-2.amazonaws.com/og_dark.png",
+      url: "/og-droids.png",
       width: 1200,
-      height: 628,
-      alt: "Abil Shrestha OG Image",
+      height: 630,
+      alt: "Droid's Directory - AI Skills for Coding Agents",
     },
   },
   robots: {
@@ -66,7 +76,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {},
 };
 
 export default function RootLayout({
