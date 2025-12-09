@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@/styles/grid-overrides.css";
+import "@/components/liquid-glass/liquid.css";
 import { ThemeProvider } from "@/components/fragments/theme-provider";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
